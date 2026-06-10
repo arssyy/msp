@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Révision MSP Bloc 4 – MCMD Yousra</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --navy: #1B2A4A;
+    --teal: #3DBDBD;
+    --teal-light: #7FD8D8;
+    --orange: #E8824A;
+    --orange-light: #F5B08A;
+    --mint: #A8D5C5;
+    --cream: #F7F5F0;
+    --white: #FFFFFF;
+    --gray-100: #F0EEE9;
+    --gray-300: #C8C5BE;
+    --gray-600: #6B6762;
+    --green-badge: #2E7D52;
+    --red-badge: #C0392B;
+    --gold: #F0A500;
+    --radius: 16px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 24px rgba(27,42,74,0.10);
+    --shadow-lg: 0 8px 40px rgba(27,42,74,0.16);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    line-height: 1.65;
+  }
+
+  /* ===== HEADER ===== */
+  .site-header {
+    background: var(--navy);
+    color: white;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .header-brand .logo {
+    width: 36px; height: 36px;
+    background: var(--teal);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--navy);
+  }
+  .header-brand span {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+  }
+  .header-brand small {
+    font-size: 12px;
+    color: var(--teal-light);
+    margin-left: 6px;
+  }
+  .header-nav {
+    display: flex;
+    gap: 4px;
+  }
+  .header-nav a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .header-nav a:hover {
+    color: white;
+    background: rgba(255,255,255,0.10);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #2A3F6A 50%, #1B5C5C 100%);
+    color: white;
+    padding: 72px 24px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    background: var(--teal);
+    border-radius: 50%;
+    opacity: .12;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 240px; height: 240px;
+    background: var(--orange);
+    border-radius: 50%;
+    opacity: .10;
+  }
+  .hero-eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--teal); }
+  .hero p {
+    font-size: 18px;
+    color: rgba(255,255,255,.78);
+    max-width: 600px;
+    margin: 0 auto 36px;
+  }
+  .hero-badges {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 600;
+    background: rgba(255,255,255,.12);
+    color: white;
+    border: 1px solid rgba(255,255,255,.2);
+  }
+  .badge.teal { background: rgba(61,189,189,.2); border-color: var(--teal); color: var(--teal-light); }
+  .badge.orange { background: rgba(232,130,74,.2); border-color: var(--orange); color: var(--orange-light); }
+
+  /* ===== LAYOUT ===== */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ===== SECTION TITLES ===== */
+  .section-block {
+    padding: 64px 0;
+  }
+  .section-header {
+    margin-bottom: 40px;
+  }
+  .section-number {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.15;
+  }
+  .section-subtitle {
+    font-size: 17px;
+    color: var(--gray-600);
+    margin-top: 10px;
+    max-width: 680px;
+  }
+
+  /* ===== DOSSIER TABS ===== */
+  .dossier-nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-100);
+    position: sticky;
+    top: 64px;
+    z-index: 90;
+  }
+  .dossier-nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .dossier-tab {
+    padding: 16px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-600);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all .2s;
+    text-decoration: none;
+    display: block;
+  }
+  .dossier-tab:hover { color: var(--navy); }
+  .dossier-tab.d1 { --accent: var(--teal); }
+  .dossier-tab.d2 { --accent: var(--orange); }
+  .dossier-tab.d3 { --accent: #6C63FF; }
+  .dossier-tab.d4 { --accent: var(--green-badge); }
+  .dossier-tab.active { color: var(--accent, var(--teal)); border-bottom-color: var(--accent, var(--teal)); }
+
+  /* ===== CONCEPT CARDS ===== */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--teal);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .card.orange-top { border-top-color: var(--orange); }
+  .card.purple-top { border-top-color: #6C63FF; }
+  .card.green-top { border-top-color: var(--green-badge); }
+  .card-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+    background: var(--gray-100);
+  }
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--navy);
+  }
+  .card p {
+    font-size: 14px;
+    color: var(--gray-600);
+    line-height: 1.6;
+  }
+  .card .definition {
+    background: var(--cream);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 13px;
+    margin-top: 12px;
+    border-left: 3px solid var(--teal);
+  }
+  .card .definition.orange { border-left-color: var(--orange); }
+  .card .definition.purple { border-left-color: #6C63FF; }
+
+  /* ===== INFO BOXES ===== */
+  .info-box {
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+  .info-box.teal { background: rgba(61,189,189,.08); border-left: 4px solid var(--teal); }
+  .info-box.orange { background: rgba(232,130,74,.08); border-left: 4px solid var(--orange); }
+  .info-box.purple { background: rgba(108,99,255,.08); border-left: 4px solid #6C63FF; }
+  .info-box.green { background: rgba(46,125,82,.08); border-left: 4px solid var(--green-badge); }
+  .info-box.yellow { background: rgba(240,165,0,.08); border-left: 4px solid var(--gold); }
+  .info-box h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 10px;
+    color: var(--navy);
+  }
+  .info-box p, .info-box li { font-size: 14px; color: var(--gray-600); }
+  .info-box ul { padding-left: 18px; }
+  .info-box ul li { margin-bottom: 6px; }
+
+  /* ===== STEP LISTS ===== */
+  .step-list {
+    list-style: none;
+    margin-bottom: 24px;
+  }
+  .step-list li {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+  .step-num {
+    min-width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-num.orange { background: var(--orange); }
+  .step-num.purple { background: #6C63FF; }
+  .step-num.green { background: var(--green-badge); }
+  .step-content strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .step-content span {
+    font-size: 13px;
+    color: var(--gray-600);
+  }
+
+  /* ===== PALAIS MENTAL ===== */
+  .palais-section {
+    background: linear-gradient(135deg, var(--navy), #2A3F6A);
+    border-radius: var(--radius);
+    padding: 36px;
+    color: white;
+    margin-bottom: 32px;
+  }
+  .palais-section h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--teal-light);
+  }
+  .palais-section p.intro {
+    font-size: 14px;
+    color: rgba(255,255,255,.7);
+    margin-bottom: 24px;
+  }
+  .palais-stops {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .palais-stop {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1;
+    min-width: 200px;
+  }
+  .palais-stop .place {
+    font-size: 11px;
+    color: var(--teal-light);
+    display: block;
+    margin-bottom: 3px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+  .palais-stop .concept {
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+  }
+  .palais-stop .emoji { font-size: 24px; flex-shrink: 0; }
+
+  /* ===== TABLES ===== */
+  .table-wrap {
+    overflow-x: auto;
+    margin-bottom: 24px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    font-size: 14px;
+  }
+  th {
+    background: var(--navy);
+    color: white;
+    padding: 14px 16px;
+    text-align: left;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--gray-100);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--cream); }
+  td strong { color: var(--navy); }
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .tag.teal { background: rgba(61,189,189,.15); color: #1A8080; }
+  .tag.orange { background: rgba(232,130,74,.15); color: #B55A20; }
+  .tag.purple { background: rgba(108,99,255,.15); color: #4A43CC; }
+  .tag.green { background: rgba(46,125,82,.15); color: var(--green-badge); }
+  .tag.red { background: rgba(192,57,43,.12); color: var(--red-badge); }
+
+  /* ===== STRATÈGE QUESTIONS ===== */
+  .strategist-box {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 32px;
+  }
+  .strategist-box h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .strategist-questions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .sq {
+    background: var(--cream);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    text-align: center;
+  }
+  .sq .q-icon { font-size: 28px; margin-bottom: 8px; display: block; }
+  .sq .q-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--gray-600); margin-bottom: 4px; }
+  .sq .q-text { font-size: 13px; font-weight: 600; color: var(--navy); }
+
+  /* ===== ACCORDION / COLLAPSE ===== */
+  .accordion { margin-bottom: 12px; }
+  .accordion-trigger {
+    width: 100%;
+    background: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    box-shadow: var(--shadow);
+    transition: background .2s;
+  }
+  .accordion-trigger:hover { background: var(--cream); }
+  .accordion-trigger .acc-icon {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    transition: transform .3s;
+    flex-shrink: 0;
+  }
+  .accordion-trigger.open .acc-icon { transform: rotate(45deg); }
+  .accordion-trigger .points-badge {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--teal);
+    color: white;
+    font-weight: 700;
+    margin-left: 10px;
+    flex-shrink: 0;
+  }
+  .accordion-trigger .points-badge.orange { background: var(--orange); }
+  .accordion-trigger .points-badge.purple { background: #6C63FF; }
+  .accordion-body {
+    display: none;
+    background: var(--white);
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    padding: 20px 24px;
+    font-size: 14px;
+    color: var(--gray-600);
+    border-top: 2px solid var(--cream);
+    box-shadow: 0 4px 12px rgba(27,42,74,.06);
+    line-height: 1.7;
+  }
+  .accordion-body.open { display: block; }
+  .accordion-body h5 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 16px 0 8px;
+  }
+  .accordion-body h5:first-child { margin-top: 0; }
+  .accordion-body ul { padding-left: 18px; }
+  .accordion-body ul li { margin-bottom: 6px; }
+  .accordion-body .correcteur {
+    background: linear-gradient(135deg, rgba(61,189,189,.08), rgba(27,42,74,.04));
+    border: 1px solid rgba(61,189,189,.3);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-top: 16px;
+    font-size: 13px;
+  }
+  .accordion-body .correcteur strong { color: var(--teal); }
+
+  /* ===== QCM ===== */
+  #qcm-section { background: var(--navy); }
+  #qcm-section .section-title { color: white; }
+  #qcm-section .section-number { color: var(--teal-light); }
+  #qcm-section .section-subtitle { color: rgba(255,255,255,.65); }
+  .qcm-wrapper {
+    background: rgba(255,255,255,.05);
+    border-radius: var(--radius);
+    padding: 36px;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .qcm-progress {
+    height: 6px;
+    background: rgba(255,255,255,.1);
+    border-radius: 3px;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+  .qcm-progress-bar {
+    height: 100%;
+    background: var(--teal);
+    border-radius: 3px;
+    transition: width .4s ease;
+  }
+  .qcm-question {
+    display: none;
+  }
+  .qcm-question.active { display: block; }
+  .q-number { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--teal-light); margin-bottom: 12px; }
+  .q-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 28px;
+    line-height: 1.4;
+  }
+  .q-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .q-choice {
+    background: rgba(255,255,255,.08);
+    border: 2px solid rgba(255,255,255,.12);
+    border-radius: var(--radius-sm);
+    padding: 14px 20px;
+    cursor: pointer;
+    font-size: 15px;
+    color: rgba(255,255,255,.85);
+    transition: all .2s;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .q-choice:hover { border-color: var(--teal); background: rgba(61,189,189,.12); color: white; }
+  .q-choice.correct { background: rgba(46,125,82,.25); border-color: #2E7D52; color: white; }
+  .q-choice.wrong { background: rgba(192,57,43,.2); border-color: var(--red-badge); color: white; }
+  .q-choice.revealed-correct { background: rgba(46,125,82,.18); border-color: #2E7D52; color: rgba(255,255,255,.9); }
+  .choice-letter {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .q-explanation {
+    background: rgba(61,189,189,.12);
+    border: 1px solid rgba(61,189,189,.3);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: rgba(255,255,255,.8);
+    margin-top: 12px;
+    display: none;
+  }
+  .q-explanation.show { display: block; }
+  .q-explanation strong { color: var(--teal-light); }
+  .qcm-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+  }
+  .btn {
+    padding: 12px 28px;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all .2s;
+  }
+  .btn-primary { background: var(--teal); color: var(--navy); }
+  .btn-primary:hover { background: var(--teal-light); }
+  .btn-secondary { background: rgba(255,255,255,.12); color: white; border: 1px solid rgba(255,255,255,.2); }
+  .btn-secondary:hover { background: rgba(255,255,255,.2); }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .qcm-score {
+    display: none;
+    text-align: center;
+    padding: 40px 0;
+  }
+  .qcm-score.show { display: block; }
+  .score-circle {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: var(--teal);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+  }
+  .score-circle .score-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .score-circle .score-total { font-size: 14px; color: var(--navy); font-weight: 600; }
+  .score-msg { font-size: 22px; font-weight: 700; color: white; margin-bottom: 10px; }
+  .score-sub { font-size: 15px; color: rgba(255,255,255,.65); margin-bottom: 28px; }
+
+  /* ===== HIGHLIGHT BOX ===== */
+  .highlight {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    color: var(--navy);
+    margin-bottom: 24px;
+  }
+  .highlight h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 17px;
+    margin-bottom: 10px;
+  }
+  .highlight ul { padding-left: 18px; font-size: 14px; }
+  .highlight ul li { margin-bottom: 6px; }
+
+  .highlight.orange-hl {
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-light) 100%);
+  }
+
+  /* ===== RSE BOX ===== */
+  .rse-callout {
+    background: linear-gradient(135deg, #1a6b3a, #2E7D52);
+    color: white;
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .rse-callout::after {
+    content: '🌿';
+    position: absolute;
+    right: 24px; top: 20px;
+    font-size: 48px;
+    opacity: .3;
+  }
+  .rse-callout h4 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+  .rse-callout p { font-size: 14px; opacity: .88; }
+  .rse-callout ul { padding-left: 18px; font-size: 14px; margin-top: 10px; }
+  .rse-callout ul li { margin-bottom: 5px; opacity: .88; }
+
+  /* ===== SEPARATORS ===== */
+  .dossier-divider {
+    border: none;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+    margin: 0 0 48px;
+    border-radius: 2px;
+  }
+  .dossier-divider.orange { background: linear-gradient(90deg, var(--orange), transparent); }
+  .dossier-divider.purple { background: linear-gradient(90deg, #6C63FF, transparent); }
+
+  /* ===== FOOTER ===== */
+  .site-footer {
+    background: var(--navy);
+    color: rgba(255,255,255,.5);
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 13px;
+    margin-top: 64px;
+  }
+  .site-footer strong { color: rgba(255,255,255,.8); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .header-nav { display: none; }
+    .strategist-questions { grid-template-columns: 1fr; }
+    .card-grid { grid-template-columns: 1fr; }
+    .palais-stop { min-width: 150px; }
+  }
+
+  /* ===== DOSSIER HEADER ===== */
+  .dossier-header {
+    padding: 48px 0 32px;
+  }
+  .dossier-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .dossier-label.d1 { background: rgba(61,189,189,.15); color: #1A8080; }
+  .dossier-label.d2 { background: rgba(232,130,74,.15); color: #B55A20; }
+  .dossier-label.d3 { background: rgba(108,99,255,.15); color: #4A43CC; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media (max-width: 860px) { .three-col { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .three-col { grid-template-columns: 1fr; } }
+
+  /* ===== SCROLL SPY ACTIVE ===== */
+  .section-block { scroll-margin-top: 130px; }
+
+  /* ===== MINI MEMO BOX ===== */
+  .memo-box {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    border: 2px dashed var(--teal);
+    margin-bottom: 20px;
+  }
+  .memo-box.orange { border-color: var(--orange); }
+  .memo-box h4 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 800; margin-bottom: 12px; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+  .memo-box p, .memo-box li { font-size: 14px; color: var(--gray-600); }
+  .memo-box ul { padding-left: 18px; }
+  .memo-box ul li { margin-bottom: 5px; }
+
+  .kpi-grid { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+  .kpi-chip {
+    background: var(--navy);
+    color: white;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex; flex-direction: column; align-items: flex-start;
+  }
+  .kpi-chip small { font-size: 11px; opacity: .65; font-weight: 400; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="logo">M</div>
+      <span>MSP Bloc 4<small>MCMD – Yousra</small></span>
+    </div>
+    <nav class="header-nav">
+      <a href="#dossier1">📱 Social Media</a>
+      <a href="#dossier2">⭐ E-réputation</a>
+      <a href="#dossier3">🤝 Relation Client</a>
+      <a href="#qcm-section">🎯 QCM</a>
+    </nav>
+  </div>
+</header>
+
+<!-- DOSSIER TABS -->
+<div class="dossier-nav">
+  <div class="dossier-nav-inner">
+    <a href="#dossier1" class="dossier-tab d1 active">📱 Dossier 1 · Social Media</a>
+    <a href="#dossier2" class="dossier-tab d2">⭐ Dossier 2 · E-réputation</a>
+    <a href="#dossier3" class="dossier-tab d3">🤝 Dossier 3 · Relation Client</a>
+    <a href="#qcm-section" class="dossier-tab d4">🎯 QCM &amp; Entraînement</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">MSP MCMD M2 · ESTM Pigier Besançon · Juin 2025</div>
+  <h1>Ton guide de révision<br><span>Bloc 4</span></h1>
+  <p>Tout ce qu'il faut pour réussir demain — Social Media, E-réputation, Relation client — avec La Compagnie comme fil rouge.</p>
+  <div class="hero-badges">
+    <span class="badge teal">✈️ Cas La Compagnie</span>
+    <span class="badge orange">60 pts · 3 dossiers · 4h</span>
+    <span class="badge">🧠 Palais Mental inclus</span>
+    <span class="badge">🌿 RSE → +points</span>
+  </div>
+</div>
+
+<!-- ============================= DOSSIER 1 : SOCIAL MEDIA ============================= -->
+<div id="dossier1" class="section-block">
+  <div class="container">
+
+    <div class="dossier-header">
+      <span class="dossier-label d1">📱 Dossier 1 · 20 points</span>
+      <h2 class="section-title">Social Media</h2>
+      <p class="section-subtitle">Community Management · Social Ads · Stratégie d'influence · KPIs — sur le cas La Compagnie</p>
+    </div>
+
+    <hr class="dossier-divider">
+
+    <!-- STRATÈGE BOX -->
+    <div class="strategist-box">
+      <h4>🧠 Les 3 questions du stratège — à garder en tête tout le temps</h4>
+      <div class="strategist-questions">
+        <div class="sq">
+          <span class="q-icon">🎯</span>
+          <div class="q-label">Pourquoi ?</div>
+          <div class="q-text">Quel objectif business derrière l'action ?</div>
+        </div>
+        <div class="sq">
+          <span class="q-icon">👤</span>
+          <div class="q-label">Pour qui ?</div>
+          <div class="q-text">Quelle cible précise, quels comportements ?</div>
+        </div>
+        <div class="sq">
+          <span class="q-icon">📊</span>
+          <div class="q-label">Comment mesurer ?</div>
+          <div class="q-text">Quel KPI prouve que ça a marché ?</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTEXT LA COMPAGNIE -->
+    <div class="info-box teal" style="margin-bottom:32px">
+      <h4>✈️ La Compagnie — Contexte rapide à mémoriser</h4>
+      <ul>
+        <li><strong>Fondée en 2013</strong> par Frantz Yvelin · Compagnie 100% classe affaires · Paris CDG ↔ New York Newark</li>
+        <li><strong>Positionnement :</strong> "Luxe accessible" — business class au tarif compétitif grâce aux Airbus A321neo</li>
+        <li><strong>Cibles :</strong> Professionnels voyageurs BtoB + Millennials aisés BtoC (Génération Y, connectés)</li>
+        <li><strong>RSE :</strong> A321neo = -30% carburant · vaisselle réutilisable · produits de saison · vins bio</li>
+        <li><strong>Nouvelle ligne NY-Lyon</strong> à promouvoir dans les questions du sujet</li>
+      </ul>
+    </div>
+
+    <!-- SOCIAL ADS : Q1.1 & Q1.2 -->
+    <div class="section-header" style="margin-top:40px">
+      <div class="section-number">Question 1.1 & 1.2 · 6 pts</div>
+      <h3 class="section-title" style="font-size:26px">Social Ads — Choisir les bonnes plateformes</h3>
+    </div>
+
+    <div class="info-box yellow" style="margin-bottom:20px">
+      <h4>🔎 Le sujet demande exactement :</h4>
+      <p>Proposez 2 plateformes de Social Ads pour la ligne NY-Lyon en justifiant par les caractéristiques et audiences. Puis 2 formats publicitaires spécifiques par plateforme.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-icon" style="background:rgba(61,189,189,.12)">💼</div>
+        <h3>LinkedIn Ads</h3>
+        <p>La plateforme professionnelle par excellence pour cibler les voyageurs d'affaires BtoB.</p>
+        <div class="definition">
+          <strong>Pourquoi pour La Compagnie ?</strong><br>
+          Audience : cadres supérieurs, dirigeants, DRH, responsables commerciaux qui voyage pour le travail. Critères de ciblage ultra-précis : poste, secteur, taille d'entreprise, niveau hiérarchique.
+        </div>
+        <div class="definition" style="border-left-color:#6C63FF; margin-top:8px">
+          <strong>Formats pertinents :</strong><br>
+          • <em>Sponsored Content</em> (post sponsorisé dans le fil) → visibilité naturelle<br>
+          • <em>InMail sponsorisé</em> (message direct) → approche commerciale personnalisée
+        </div>
+      </div>
+      <div class="card orange-top">
+        <div class="card-icon" style="background:rgba(232,130,74,.12)">📸</div>
+        <h3>Instagram / Facebook Ads</h3>
+        <p>Meta Ads pour toucher les Millennials aisés et les voyageurs loisirs premium (BtoC).</p>
+        <div class="definition orange">
+          <strong>Pourquoi pour La Compagnie ?</strong><br>
+          Ciblage par centres d'intérêt (voyage premium, luxe, gastronomie), données démographiques, revenus. Instagram = visual storytelling du luxe accessible.
+        </div>
+        <div class="definition" style="border-left-color:#6C63FF; margin-top:8px">
+          <strong>Formats pertinents :</strong><br>
+          • <em>Carrousel</em> (montrer cabine, menu, service) → expérience visuelle<br>
+          • <em>Stories vidéo</em> (immersif, plein écran) → faire rêver et générer du clic
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Critère</th><th>LinkedIn Ads</th><th>Instagram/Facebook Ads</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Cible principale</strong></td><td>Professionnels, BtoB, cadres</td><td>Millennials, voyageurs loisirs, BtoC</td></tr>
+          <tr><td><strong>Ciblage clé</strong></td><td>Poste, secteur, entreprise</td><td>Centres d'intérêt, âge, revenus</td></tr>
+          <tr><td><strong>Format star</strong></td><td>Sponsored Content + InMail</td><td>Carrousel + Stories vidéo</td></tr>
+          <tr><td><strong>Avantage pour LC</strong></td><td>Atteindre décideurs d'entreprise</td><td>Construire l'image "luxe accessible"</td></tr>
+          <tr><td><strong>KPI principal</strong></td><td>Taux de clic, leads qualifiés</td><td>Reach, engagement, conversions</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-box green">
+      <h4>💡 Ce que le correcteur veut voir</h4>
+      <ul>
+        <li>Justification de chaque plateforme par rapport à la <strong>cible de La Compagnie</strong> (ne pas parler de TikTok sans justification)</li>
+        <li>2 formats distincts par plateforme avec leur logique (pas juste les nommer, dire <em>pourquoi ce format</em>)</li>
+        <li>Lier au positionnement "luxe accessible" → contenu premium, pas cheapement promotionnel</li>
+      </ul>
+    </div>
+
+    <!-- CONTENU PARTICIPATIF : Q1.3 -->
+    <div class="section-header" style="margin-top:48px">
+      <div class="section-number">Question 1.3 · 3 pts</div>
+      <h3 class="section-title" style="font-size:26px">Contenu participatif pour engager la communauté</h3>
+    </div>
+
+    <div class="info-box yellow">
+      <h4>🔎 Attention piège classique !</h4>
+      <p><strong>Contenu participatif ≠ consom'acteur.</strong> Le contenu participatif = la marque invite les utilisateurs à participer (jeux, concours, UGC, challenges). Le consom'acteur = un consommateur qui agit de manière engagée et éthique dans ses achats.</p>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🏆</div>
+        <h3>Concours photo / vidéo</h3>
+        <p>Inviter les clients à partager leur expérience à bord avec un hashtag dédié (#LaCompagnieNYLyon)</p>
+        <div class="definition">En lien avec "luxe accessible" : "Partagez votre moment de détente à 10 000m d'altitude"</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🗳️</div>
+        <h3>Sondages & votes</h3>
+        <p>Stories Instagram/LinkedIn avec questions ouvertes : "Quel est votre rituel de voyage business ?"</p>
+        <div class="definition">Engagement actif, données comportementales + sentiment d'appartenance à la communauté</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎤</div>
+        <h3>Témoignages clients (UGC)</h3>
+        <p>Republier les avis et photos de passagers satisfaits = contenu authentique généré par les utilisateurs</p>
+        <div class="definition">Plus crédible que la pub. Montre l'expérience réelle + renforce la preuve sociale.</div>
+      </div>
+    </div>
+
+    <div class="rse-callout">
+      <h4>🌿 +points RSE à glisser ici</h4>
+      <p>Mentionner que La Compagnie peut créer du contenu participatif autour de ses engagements environnementaux : "Combien d'émissions CO₂ avez-vous évité en choisissant nos A321neo plutôt qu'une compagnie concurrente ?" → Calculateur d'empreinte carbone interactif sur les réseaux = contenu participatif + RSE.</p>
+    </div>
+
+    <!-- KPIs : Q1.4 -->
+    <div class="section-header" style="margin-top:48px">
+      <div class="section-number">Question 1.4 · 3 pts</div>
+      <h3 class="section-title" style="font-size:26px">KPIs Social Media à suivre</h3>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-chip" style="border-left: 3px solid var(--teal)">
+        Taux d'engagement
+        <small>Likes + coms + partages / abonnés × 100</small>
+      </div>
+      <div class="kpi-chip" style="border-left: 3px solid var(--orange)">
+        Portée organique (Reach)
+        <small>Nb de personnes touchées sans pub</small>
+      </div>
+      <div class="kpi-chip" style="border-left: 3px solid #6C63FF">
+        Taux de clic (CTR)
+        <small>Clics / impressions × 100 — sur social ads</small>
+      </div>
+      <div class="kpi-chip" style="border-left: 3px solid var(--green-badge)">
+        Nb d'abonnés (growth)
+        <small>Évolution nette de la communauté</small>
+      </div>
+      <div class="kpi-chip" style="border-left: 3px solid var(--gold)">
+        Nb de mentions / UGC
+        <small>Contenu créé par les utilisateurs sur la marque</small>
+      </div>
+      <div class="kpi-chip" style="border-left: 3px solid #E8824A">
+        Coût par clic / Coût par lead
+        <small>Pour mesurer ROI des Social Ads</small>
+      </div>
+    </div>
+
+    <div class="memo-box">
+      <h4>🧠 Mémo : Pour chaque KPI proposé, dis à quoi il sert pour LC</h4>
+      <ul>
+        <li>Taux d'engagement → savoir si la cible <em>réagit</em> au contenu de la nouvelle ligne NY-Lyon</li>
+        <li>Portée → mesurer la <em>visibilité</em> de la campagne de lancement</li>
+        <li>CTR → évaluer si les social ads <em>convertissent</em> en clics vers le site de réservation</li>
+        <li>Abonnés → suivre si la communauté <em>grandit</em> autour de la marque</li>
+      </ul>
+    </div>
+
+    <!-- STRATÉGIE D'INFLUENCE : Q1.5 & Q1.6 -->
+    <div class="section-header" style="margin-top:48px">
+      <div class="section-number">Questions 1.5 & 1.6 · 6 pts</div>
+      <h3 class="section-title" style="font-size:26px">Stratégie d'influence</h3>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">💼</div>
+        <h3>Type 1 : Macro-influenceur voyage business</h3>
+        <p>Voyageur professionnel, vlogger corporate, journaliste spécialisé aviation (ex : @TravelerJonas, bloggers Forbes Travel)</p>
+        <div class="definition">
+          <strong>Lien avec La Compagnie :</strong> Incarne le voyageur d'affaires qui cherche confort + efficacité. Audience = cible BtoB/millennials professionnels. Crédibilité sur la qualité du service.
+        </div>
+      </div>
+      <div class="card orange-top">
+        <div class="card-icon">🌱</div>
+        <h3>Type 2 : Micro-influenceur lifestyle/RSE</h3>
+        <p>Influenceur voyage responsable, mode éthique, développement durable (10k-100k abonnés, fort taux d'engagement)</p>
+        <div class="definition orange">
+          <strong>Lien avec La Compagnie :</strong> Reflète les valeurs RSE (-30% CO₂, produits bio). Audience sensible à l'écoresponsabilité. Crédibilité authentique, coût maîtrisé.
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box teal" style="margin-top:8px">
+      <h4>🎯 Stratégie d'influence proposée (Q1.6) — gifting + co-création</h4>
+      <ul>
+        <li><strong>Gifting :</strong> Offrir un vol inaugural NY-Lyon en échange d'un contenu authentique (post Instagram + reel + story). Coût maîtrisé, contenu authentique = crédibilité maximale.</li>
+        <li><strong>Placement de produit :</strong> L'influenceur voyage "en situation réelle" à bord et filme : cabine, repas gastronomique, siège-lit 180°. Le contenu montre l'expérience plutôt que la vanter.</li>
+        <li><strong>Co-création :</strong> Impliquer l'influenceur dans la création d'un "guide du voyageur La Compagnie NY-Lyon" → contenu long-format, fort taux de partage.</li>
+        <li><strong>Avantages :</strong> Authenticité, reach qualifié, preuve sociale, lien RSE si influenceur eco-responsable.</li>
+      </ul>
+    </div>
+
+    <div class="rse-callout">
+      <h4>🌿 Angle RSE pour la stratégie d'influence (+points)</h4>
+      <p>Collaborer avec un influenceur "voyage durable" ou "tourisme responsable" valorise les engagements environnementaux de La Compagnie (A321neo -30% CO₂). Cela différencie la marque des concurrents et attire les consom'acteurs sensibles à leur empreinte carbone.</p>
+    </div>
+
+    <!-- PALAIS MENTAL SOCIAL MEDIA -->
+    <div class="palais-section" style="margin-top:40px">
+      <h3>🏠 Palais Mental — Les 10 étapes de la stratégie Social Media</h3>
+      <p class="intro">Ton chemin mémorisé : chambre → toilettes → escaliers → salon → cuisine → entrée → couloir → boîtes aux lettres → cour → parking → lycée → arrêt 4 Vents → centre-ville</p>
+      <div class="palais-stops">
+        <div class="palais-stop"><span class="emoji">🛏️</span><div><span class="place">Chambre</span><span class="concept">1. Définir le cadre (contexte, objectifs, ressources, budget)</span></div></div>
+        <div class="palais-stop"><span class="emoji">🚽</span><div><span class="place">Toilettes</span><span class="concept">2. Analyser la concurrence (benchmark)</span></div></div>
+        <div class="palais-stop"><span class="emoji">🪜</span><div><span class="place">Escaliers</span><span class="concept">3. Établir le profil des communautés (personas)</span></div></div>
+        <div class="palais-stop"><span class="emoji">🛋️</span><div><span class="place">Salon</span><span class="concept">4. Définir le rôle de l'entreprise (promesse de marque)</span></div></div>
+        <div class="palais-stop"><span class="emoji">🍳</span><div><span class="place">Cuisine</span><span class="concept">5. Identifier les réseaux pertinents</span></div></div>
+        <div class="palais-stop"><span class="emoji">🚪</span><div><span class="place">Entrée</span><span class="concept">6. Définir les types de contenus</span></div></div>
+        <div class="palais-stop"><span class="emoji">🏠</span><div><span class="place">Couloir cage</span><span class="concept">7. Choisir les outils de community management</span></div></div>
+        <div class="palais-stop"><span class="emoji">📬</span><div><span class="place">Boîtes aux lettres</span><span class="concept">8. Créer un calendrier éditorial</span></div></div>
+        <div class="palais-stop"><span class="emoji">🌳</span><div><span class="place">Cour extérieure</span><span class="concept">9. Lancer et diffuser les contenus</span></div></div>
+        <div class="palais-stop"><span class="emoji">🅿️</span><div><span class="place">Parking</span><span class="concept">10. Mesurer les KPIs et ajuster</span></div></div>
+      </div>
+    </div>
+
+    <!-- ACCORDION QUESTIONS SUJET -->
+    <div style="margin-top:48px">
+      <div class="section-header">
+        <div class="section-number">📋 Fiches réponses complètes — Dossier 1</div>
+        <h3 class="section-title" style="font-size:22px">Clique pour déplier chaque réponse-type</h3>
+      </div>
+
+      <div class="accordion">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <span>1.1 — Deux plateformes Social Ads pour la ligne NY-Lyon</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="points-badge">4 pts</span>
+            <span class="acc-icon">+</span>
+          </div>
+        </button>
+        <div class="accordion-body">
+          <h5>Plateforme 1 : LinkedIn Ads</h5>
+          <p>LinkedIn est la plateforme de référence pour le marketing BtoB. Pour La Compagnie, elle permet de cibler précisément les voyageurs d'affaires : cadres, directeurs commerciaux, consultants et DRH qui organisent des déplacements professionnels Paris-Lyon-New York. Les critères de ciblage (poste, secteur, niveau hiérarchique, taille d'entreprise) sont uniques à LinkedIn et parfaitement alignés avec la clientèle cible professionnelle de La Compagnie.</p>
+          <h5>Plateforme 2 : Instagram Ads (via Meta Ads Manager)</h5>
+          <p>Instagram est la plateforme visuelle idéale pour construire l'image "luxe accessible" de La Compagnie auprès des Millennials (25-40 ans) aisés et connectés — la clientèle BtoC. Le ciblage par centres d'intérêt (voyages premium, gastronomie, lifestyle) et le format très visuel permettent de faire rêver la cible avec la qualité des sièges-lits 180° et la cuisine gastronomique à bord.</p>
+          <div class="correcteur"><strong>Ce que le correcteur veut voir :</strong> 2 pts par plateforme = nom + justification précise par rapport à la cible de La Compagnie. Ne pas juste nommer — expliquer pourquoi c'est pertinent pour eux.</div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <span>1.3 — Contenu participatif lié au "luxe accessible"</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="points-badge">3 pts</span>
+            <span class="acc-icon">+</span>
+          </div>
+        </button>
+        <div class="accordion-body">
+          <h5>Définition du contenu participatif</h5>
+          <p>Le contenu participatif est une stratégie qui invite les utilisateurs à devenir acteurs de la communication de la marque, en créant eux-mêmes du contenu ou en participant à des initiatives digitales. Il renforce l'engagement et crée un sentiment d'appartenance à la communauté.</p>
+          <h5>Exemple concret pour La Compagnie</h5>
+          <p><strong>Concours photo "Mon vol de luxe accessible" :</strong> Inviter les passagers de la nouvelle ligne NY-Lyon à partager une photo de leur expérience à bord avec #LaCompagnieNYLyon. Les meilleures publications remportent un vol offert. Cela génère du contenu authentique (UGC), amplifie la visibilité organique et valorise le positionnement "luxe accessible" car c'est la communauté elle-même qui témoigne.</p>
+          <div class="correcteur"><strong>Ce que le correcteur veut voir :</strong> Définition courte + exemple vraiment ancré dans le cas (NY-Lyon + positionnement luxe accessible). Mentionner RSE est un bonus.</div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <span>1.5 — Deux types d'influenceurs pertinents</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="points-badge">3 pts</span>
+            <span class="acc-icon">+</span>
+          </div>
+        </button>
+        <div class="accordion-body">
+          <h5>Type 1 : Macro-influenceur voyage business (100k+ abonnés)</h5>
+          <p>Profil : journaliste ou vlogger spécialisé dans le voyage d'affaires, les lounges aéroportuaires et le premium travel. Ses abonnés sont des voyageurs fréquents, des cadres et des professionnels — soit exactement la cible BtoB de La Compagnie. Il reflète les valeurs de la marque : efficacité, confort premium, rapport qualité-prix.</p>
+          <h5>Type 2 : Micro-influenceur lifestyle éco-responsable (10k–100k abonnés)</h5>
+          <p>Profil : créateur de contenu autour du voyage durable, du lifestyle éthique et de la consommation responsable. Fort taux d'engagement, audience très qualifiée. Il permet de valoriser les engagements RSE de La Compagnie (A321neo -30% CO₂, vins bio, zéro gaspillage) et d'attirer les consom'acteurs Millennials sensibles à leur empreinte carbone.</p>
+          <div class="correcteur"><strong>Ce que le correcteur veut voir :</strong> Chaque type = profil décrit + lien avec les valeurs de La Compagnie. La mention RSE/consom'acteur est valorisée.</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================= DOSSIER 2 : E-RÉPUTATION ============================= -->
+<div id="dossier2" class="section-block" style="background:var(--white)">
+  <div class="container">
+
+    <div class="dossier-header">
+      <span class="dossier-label d2">⭐ Dossier 2 · 20 points</span>
+      <h2 class="section-title">E-réputation</h2>
+      <p class="section-subtitle">Définitions, risques, outils, systèmes de réputation, plan de gestion de crise — cas La Compagnie</p>
+    </div>
+
+    <hr class="dossier-divider orange">
+
+    <!-- DÉFINITION FONDAMENTALE -->
+    <div class="card-grid">
+      <div class="card" style="border-top-color:var(--orange)">
+        <div class="card-icon" style="background:rgba(232,130,74,.12)">📖</div>
+        <h3>L'E-réputation</h3>
+        <p>Image en ligne d'une entreprise ou d'une personne sur internet.</p>
+        <div class="definition orange">
+          <strong>Définition CNIL :</strong> "L'image en ligne d'une entreprise ou d'une personne, construite par l'ensemble des contenus publiés sur internet la concernant."
+        </div>
+        <div class="definition" style="margin-top:8px">
+          <strong>Analogie quotidienne :</strong> C'est ta réputation de lycée, mais visible par 4 milliards de personnes. Un bad buzz, c'est une rumeur qui se propage instantanément à l'échelle mondiale.
+        </div>
+      </div>
+      <div class="card" style="border-top-color:var(--orange)">
+        <div class="card-icon" style="background:rgba(232,130,74,.12)">⚠️</div>
+        <h3>Critique vs Bad Buzz</h3>
+        <p>Deux niveaux de problèmes à bien distinguer en examen.</p>
+        <div class="definition orange">
+          <strong>Critique :</strong> Ponctuelle, limitée, isolée. Un client mécontent qui poste un avis négatif.
+        </div>
+        <div class="definition" style="margin-top:8px; border-left-color:var(--red-badge)">
+          <strong>Bad Buzz :</strong> Viral, émotionnel, amplifié et durable. Se propage sur les réseaux en quelques heures. Un bad buzz part souvent d'une <em>mauvaise gestion de la perception</em>, pas forcément d'une faute grave.
+        </div>
+      </div>
+      <div class="card" style="border-top-color:var(--orange)">
+        <div class="card-icon" style="background:rgba(232,130,74,.12)">🌊</div>
+        <h3>Les sources de l'e-réputation</h3>
+        <p>3 grandes sources à connaître pour la question 2.3</p>
+        <div class="definition orange">
+          <strong>Ce que la marque dit d'elle-même :</strong> site web, RS, blog officiel
+        </div>
+        <div class="definition" style="margin-top:6px">
+          <strong>Ce que les médias disent :</strong> articles de presse, influenceurs, blogueurs
+        </div>
+        <div class="definition" style="margin-top:6px; border-left-color:#6C63FF">
+          <strong>Ce que les internautes disent :</strong> avis Google/TripAdvisor, commentaires RS, forums
+        </div>
+      </div>
+    </div>
+
+    <!-- RISQUES : Q2.1 -->
+    <div class="section-header" style="margin-top:48px">
+      <div class="section-number">Question 2.1 · 3 pts</div>
+      <h3 class="section-title" style="font-size:26px">Risques liés à une mauvaise gestion e-réputation (secteur aérien)</h3>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <ul class="step-list">
+          <li>
+            <span class="step-num orange">1</span>
+            <div class="step-content">
+              <strong>Perte de confiance et baisse de réservations</strong>
+              <span>Des avis négatifs sur les retards, la qualité du service ou l'expérience à bord peuvent décourager des clients potentiels. Dans le secteur premium, la réputation vaut plus que le prix.</span>
+            </div>
+          </li>
+          <li>
+            <span class="step-num orange">2</span>
+            <div class="step-content">
+              <strong>Bad buzz viral sur les RS</strong>
+              <span>Une vidéo d'incident à bord (retard, problème de siège, traitement client) peut devenir virale en quelques heures, touchant des millions de personnes. Ex : incident United Airlines = -1 milliard de capitalisation boursière en 24h.</span>
+            </div>
+          </li>
+          <li>
+            <span class="step-num orange">3</span>
+            <div class="step-content">
+              <strong>Atteinte à l'image premium/RSE</strong>
+              <span>Pour La Compagnie, accusation de greenwashing (promettre du "vert" sans preuves) ou désaccord entre la promesse "luxe accessible" et la réalité vécue serait dévastateur pour sa cible Millennials engagés.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <div class="info-box orange">
+          <h4>Signaux faibles à surveiller</h4>
+          <ul>
+            <li>Commentaires négatifs répétés sur un sujet précis (retards, SAV)</li>
+            <li>Baisse du score d'avis sur Google / TripAdvisor</li>
+            <li>Mentions négatives sur Twitter/X augmentant rapidement</li>
+            <li>Influenceur qui partage une mauvaise expérience</li>
+            <li>Greenwashing pointé par un journaliste ou un activiste</li>
+          </ul>
+        </div>
+        <div class="rse-callout" style="margin-top:0">
+          <h4>🌿 RSE et e-réputation</h4>
+          <p>Une marque qui promet du "local" sans traçabilité claire, ou qui collabore avec un influenceur au passé controversé, risque une crise RSE. Pour La Compagnie : communiquer sur les A321neo sans données prouvées = risque de greenwashing.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- OUTILS : Q2.2 -->
+    <div class="section-header" style="margin-top:48px">
+      <div class="section-number">Question 2.2 · 3 pts</div>
+      <h3 class="section-title" style="font-size:26px">3 outils pour gérer l'e-réputation de La Compagnie</h3>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Outil</th><th>Ce que ça fait</th><th>Avantage pour La Compagnie</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Google Alerts</strong><br><span class="tag orange">Gratuit</span></td>
+            <td>Envoie une alerte email à chaque fois que "La Compagnie" est mentionnée sur le web</td>
+            <td>Veille simple et gratuite, détection rapide d'une mention négative ou d'un article de presse</td>
+          </tr>
+          <tr>
+            <td><strong>Mention.com</strong><br><span class="tag teal">Payant</span></td>
+            <td>Surveille en temps réel les mentions sur RS, forums, presse en ligne, blogs</td>
+            <td>Tableau de bord centralisé, analyse de sentiment (positif/négatif/neutre), alertes instantanées</td>
+          </tr>
+          <tr>
+            <td><strong>Trustpilot / TripAdvisor</strong><br><span class="tag green">Avis clients</span></td>
+            <td>Plateforme d'avis clients vérifiés, visible sur Google</td>
+            <td>Répond publiquement aux avis (bons et mauvais), montre la réactivité du service client, construire la preuve sociale</td>
+          </tr>
+          <tr>
+            <td><strong>Hootsuite / Sprout Social</strong><br><span class="tag purple">Community</span></td>
+            <td>Gestion des RS et monitoring des commentaires/mentions</td>
+            <td>Gérer la modération, programmer les réponses, alertes sur mots-clés sensibles</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SYSTÈMES DE RÉPUTATION : Q2.3 -->
+    <div class="section-header" style="margin-top:48px">
+      <div class="section-number">Question 2.3 · 4 pts</div>
+      <h3 class="section-title" style="font-size:26px">Systèmes de réputation les plus adaptés</h3>
+    </div>
+
+    <div class="card-grid">
+      <div class="card" style="border-top-color:var(--orange)">
+        <div class="card-icon">⭐</div>
+        <h3>Avis clients vérifiés (Trustpilot, Google)</h3>
+        <p>Système de notation par les clients réels après un vol.</p>
+        <div class="definition orange">
+          <strong>Pertinent pour LC :</strong> Les voyageurs d'affaires consultent les avis avant de choisir une compagnie. Un score élevé (4,5+/5) est un argument de vente direct. La Compagnie peut répondre publiquement et montrer sa réactivité.
+        </div>
+      </div>
+      <div class="card" style="border-top-color:var(--orange)">
+        <div class="card-icon">📱</div>
+        <h3>Réseaux sociaux (Instagram, LinkedIn)</h3>
+        <p>Commentaires, mentions, messages privés = feedback direct et visible de tous.</p>
+        <div class="definition orange">
+          <strong>Pertinent pour LC :</strong> La cible Millennials est très active sur ces plateformes. Les posts UGC de passagers satisfaits = recommandations authentiques. Les commentaires négatifs = signaux d'alerte à gérer rapidement.
+        </div>
+      </div>
+      <div class="card" style="border-top-color:var(--orange)">
+        <div class="card-icon">✈️</div>
+        <h3>Agrégateurs voyage (Skytrax, TripAdvisor)</h3>
+        <p>Plateformes spécialisées aviation où les passagers notent confort, service, ponctualité.</p>
+        <div class="definition orange">
+          <strong>Pertinent pour LC :</strong> Skytrax est la référence mondiale pour l'aviation. Obtenir et maintenir un classement Skytrax valorise la promesse "premium" et rassure les clients BtoB qui réservent des vols d'affaires.
+        </div>
+      </div>
+    </div>
+
+    <!-- IMAGE POSITIVE : Q2.4 -->
+    <div class="section-header" style="margin-top:48px">
+      <div class="section-number">Question 2.4 · 3 pts</div>
+      <h3 class="section-title" style="font-size:26px">Éléments contribuant à l'image positive de La Compagnie</h3>
+    </div>
+
+    <div class="highlight orange-hl">
+      <h4>✅ Les 5 piliers de l'image positive de La Compagnie</h4>
+      <ul>
+        <li><strong>Positionnement unique et différenciant :</strong> seule compagnie 100% business class sur Paris-NY à tarif accessible</li>
+        <li><strong>Qualité de service premium :</strong> sièges-lits 180°, cuisine gastronomique, service personnalisé = expérience 5 étoiles</li>
+        <li><strong>Engagements RSE concrets :</strong> A321neo -30% CO₂, vaisselle réutilisable, menus produits de saison, vins bio</li>
+        <li><strong>Transparence :</strong> communication ouverte sur les émissions de CO₂ par passager avec calculateur comparatif</li>
+        <li><strong>Réactivité service client :</strong> réponse rapide aux avis, politique de flexibilité post-COVID</li>
+      </ul>
+    </div>
+
+    <!-- PLAN DE CRISE : Q2.5 -->
+    <div class="section-header" style="margin-top:48px">
+      <div class="section-number">Question 2.5 · 5 pts ⭐ La plus importante !</div>
+      <h3 class="section-title" style="font-size:26px">Plan de gestion de crise — Bad Buzz retards NY-Lyon</h3>
+    </div>
+
+    <div class="info-box yellow">
+      <h4>⚡ Rappel du scénario</h4>
+      <p>La Compagnie doit gérer un bad buzz lié à des retards importants sur la nouvelle ligne New York-Lyon. Les passagers mécontents commencent à poster sur les réseaux sociaux.</p>
+    </div>
+
+    <!-- PALAIS MENTAL CRISE -->
+    <div class="palais-section" style="margin-top:20px; margin-bottom:24px">
+      <h3>🏠 Palais Mental — Les 5 étapes du plan de crise</h3>
+      <p class="intro">Même chemin, étapes 1 à 5 : chambre → toilettes → escaliers → salon → cuisine</p>
+      <div class="palais-stops">
+        <div class="palais-stop"><span class="emoji">🛏️</span><div><span class="place">Chambre</span><span class="concept">1. DÉTECTION — veille + monitoring signaux faibles</span></div></div>
+        <div class="palais-stop"><span class="emoji">🚽</span><div><span class="place">Toilettes</span><span class="concept">2. ÉVALUATION — qualifier l'ampleur et la gravité</span></div></div>
+        <div class="palais-stop"><span class="emoji">🪜</span><div><span class="place">Escaliers</span><span class="concept">3. RÉACTION RAPIDE — message officiel sous 2h</span></div></div>
+        <div class="palais-stop"><span class="emoji">🛋️</span><div><span class="place">Salon</span><span class="concept">4. GESTION — répondre individuellement, solutions concrètes</span></div></div>
+        <div class="palais-stop"><span class="emoji">🍳</span><div><span class="place">Cuisine</span><span class="concept">5. RECONSTRUCTION — bilan, actions correctives, communication RSE</span></div></div>
+      </div>
+    </div>
+
+    <ul class="step-list">
+      <li>
+        <span class="step-num orange">1</span>
+        <div class="step-content">
+          <strong>DÉTECTION — Surveiller les signaux faibles</strong>
+          <span>Outils de veille (Google Alerts, Mention, Hootsuite) configurés sur "La Compagnie + retard + NY Lyon". Monitoring des hashtags et commentaires en temps réel. L'équipe CM reçoit une alerte dès que le volume de mentions négatives dépasse le seuil normal.</span>
+        </div>
+      </li>
+      <li>
+        <span class="step-num orange">2</span>
+        <div class="step-content">
+          <strong>ÉVALUATION — Qualifier la crise</strong>
+          <span>Analyser : combien de personnes touchées ? Sur quels canaux ? Le ton est-il agressif ? Y a-t-il des médias impliqués ? Distinguer critique isolée (un passager mécontent) d'un bad buzz (plusieurs centaines de mentions en 1h, presse relaye).</span>
+        </div>
+      </li>
+      <li>
+        <span class="step-num orange">3</span>
+        <div class="step-content">
+          <strong>RÉACTION RAPIDE — Publier un premier message officiel sous 2h</strong>
+          <span>Principe : ne jamais laisser le silence s'installer. Publier sur tous les canaux un message reconnaissant les faits, montrant l'empathie et annonçant les actions en cours. Éviter : les excuses conditionnelles ("si cela a choqué"), rejeter la faute, se justifier excessivement.</span>
+        </div>
+      </li>
+      <li>
+        <span class="step-num orange">4</span>
+        <div class="step-content">
+          <strong>GESTION — Répondre individuellement + solutions concrètes</strong>
+          <span>Contacter les passagers touchés en DM. Proposer des compensations (remboursement partiel, bon de réduction, upgrade sur prochain vol). Les solutions concrètes coupent le bad buzz car les gens voient que la marque agit réellement.</span>
+        </div>
+      </li>
+      <li>
+        <span class="step-num orange">5</span>
+        <div class="step-content">
+          <strong>RECONSTRUCTION — Bilan et communication proactive</strong>
+          <span>Après la crise : communiquer sur les actions correctives mises en place (partenariat maintenance, protocole retard amélioré). Optionnel RSE : rappeler les engagements qualité et environnement de La Compagnie. Surveiller l'évolution du score d'avis sur 30 jours.</span>
+        </div>
+      </li>
+    </ul>
+
+    <div class="info-box orange">
+      <h4>❌ Les 3 erreurs fatales à ne jamais faire en gestion de crise</h4>
+      <ul>
+        <li>Supprimer les commentaires négatifs → déclenche encore plus de colère ("la marque censure !")</li>
+        <li>Répondre de manière agressive ou condescendante → viralise la crise</li>
+        <li>Garder le silence trop longtemps → le vide est rempli par les rumeurs</li>
+      </ul>
+    </div>
+
+    <div class="info-box green">
+      <h4>💡 Ce que le correcteur veut voir sur Q2.5 (5 pts)</h4>
+      <ul>
+        <li>Structure claire en étapes numérotées (1 pt par étape correctement expliquée)</li>
+        <li>Étapes dans l'ordre logique : détection → évaluation → réaction → gestion → reconstruction</li>
+        <li>Anchrage dans le cas La Compagnie (mentionner retards NY-Lyon spécifiquement)</li>
+        <li>Mention de la distinction critique vs bad buzz = signal de maîtrise du cours</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================= DOSSIER 3 : RELATION CLIENT ============================= -->
+<div id="dossier3" class="section-block">
+  <div class="container">
+
+    <div class="dossier-header">
+      <span class="dossier-label d3">🤝 Dossier 3 · 20 points</span>
+      <h2 class="section-title">Relation et Parcours Client</h2>
+      <p class="section-subtitle">GRC/CRM · Consom'acteur · FAQ efficace · Satisfaction et fidélisation — cas La Compagnie</p>
+    </div>
+
+    <hr class="dossier-divider purple">
+
+    <!-- GRC : Q3.1 -->
+    <div class="section-header">
+      <div class="section-number">Question 3.1 · 4 pts</div>
+      <h3 class="section-title" style="font-size:26px">Les 8 principes fondamentaux de la GRC chez La Compagnie</h3>
+    </div>
+
+    <div class="info-box purple" style="margin-bottom:24px">
+      <h4>📖 Définition de la GRC</h4>
+      <p>La <strong>Gestion de la Relation Client (GRC)</strong> regroupe l'ensemble des dispositifs ou opérations de marketing et de support ayant pour but d'optimiser la qualité de la relation client, de fidéliser et de maximiser le chiffre d'affaires ou la marge par client.<br><br>
+      Le <strong>CRM</strong> (Customer Relationship Management) est l'outil informatique qui centralise toutes les données clients dans une base de données structurée.</p>
+    </div>
+
+    <!-- PALAIS MENTAL GRC -->
+    <div class="palais-section" style="margin-bottom:28px">
+      <h3>🏠 Palais Mental — Les 8 principes GRC</h3>
+      <p class="intro">Chemin complet : chambre → toilettes → escaliers → salon → cuisine → entrée → couloir → boîtes aux lettres</p>
+      <div class="palais-stops">
+        <div class="palais-stop"><span class="emoji">🛏️</span><div><span class="place">Chambre</span><span class="concept">1. CONNAISSANCE CLIENT — collecter et centraliser les données (CRM)</span></div></div>
+        <div class="palais-stop"><span class="emoji">🚽</span><div><span class="place">Toilettes</span><span class="concept">2. SEGMENTATION — diviser la clientèle en groupes homogènes</span></div></div>
+        <div class="palais-stop"><span class="emoji">🪜</span><div><span class="place">Escaliers</span><span class="concept">3. PERSONNALISATION — adapter l'offre et la communication à chaque segment</span></div></div>
+        <div class="palais-stop"><span class="emoji">🛋️</span><div><span class="place">Salon</span><span class="concept">4. MULTICANAL — être présent sur tous les points de contact (web, RS, tel, email)</span></div></div>
+        <div class="palais-stop"><span class="emoji">🍳</span><div><span class="place">Cuisine</span><span class="concept">5. RÉACTIVITÉ — répondre rapidement et efficacement aux demandes</span></div></div>
+        <div class="palais-stop"><span class="emoji">🚪</span><div><span class="place">Entrée</span><span class="concept">6. FIDÉLISATION — programs loyalty, avantages exclusifs, 3R</span></div></div>
+        <div class="palais-stop"><span class="emoji">🏠</span><div><span class="place">Couloir</span><span class="concept">7. MESURE DE SATISFACTION — NPS, enquêtes, avis clients</span></div></div>
+        <div class="palais-stop"><span class="emoji">📬</span><div><span class="place">Boîtes aux lettres</span><span class="concept">8. AMÉLIORATION CONTINUE — actions correctives basées sur les retours</span></div></div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Principe GRC</th><th>Application La Compagnie</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1</strong></td><td>Connaissance client (CRM)</td><td>Base de données des passagers, historique des vols, préférences de siège/repas</td></tr>
+          <tr><td><strong>2</strong></td><td>Segmentation</td><td>BtoB (entreprises) vs BtoC (Millennials loisirs) vs voyageurs fréquents</td></tr>
+          <tr><td><strong>3</strong></td><td>Personnalisation</td><td>Email pré-vol personnalisé, accueil nominatif, offres sur-mesure</td></tr>
+          <tr><td><strong>4</strong></td><td>Présence multicanale</td><td>Site web, appli mobile, RS, email, service client téléphonique</td></tr>
+          <tr><td><strong>5</strong></td><td>Réactivité</td><td>Réponse aux questions sous 24h, chatbot FAQ pour questions fréquentes</td></tr>
+          <tr><td><strong>6</strong></td><td>Fidélisation (3R)</td><td>Programme de fidélité, invitations VIP, upgrades, partenariats hôtels</td></tr>
+          <tr><td><strong>7</strong></td><td>Mesure de satisfaction</td><td>Enquête NPS post-vol, monitoring des avis Trustpilot/Google</td></tr>
+          <tr><td><strong>8</strong></td><td>Amélioration continue</td><td>Analyse des retours → ajustements de l'offre, formation équipe à bord</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CONSOM'ACTEUR : Q3.2 -->
+    <div class="section-header" style="margin-top:48px">
+      <div class="section-number">Question 3.2 · 4 pts</div>
+      <h3 class="section-title" style="font-size:26px">Le Consom'acteur</h3>
+    </div>
+
+    <div class="info-box yellow">
+      <h4>⚠️ Distinction clé à maîtriser en examen</h4>
+      <p><strong>Consom'acteur ≠ Contenu participatif.</strong> Le consom'acteur est une PERSONNE qui achète de manière engagée. Le contenu participatif est une TECHNIQUE de community management.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="card purple-top">
+        <div class="card-icon" style="background:rgba(108,99,255,.12)">👤</div>
+        <h3>Définition</h3>
+        <p>Fusion des mots "consommateur" et "acteur".</p>
+        <div class="definition purple">
+          Le <strong>consom'acteur</strong> est un individu qui va au-delà du simple achat de biens et de services pour devenir un consommateur <em>conscient de ses choix</em>. Il n'achète pas passivement — il fait des choix éclairés en prenant en compte des critères <strong>éthiques, environnementaux et sociaux</strong>.
+        </div>
+      </div>
+      <div class="card purple-top">
+        <div class="card-icon" style="background:rgba(108,99,255,.12)">🔗</div>
+        <h3>Lien avec La Compagnie et la RSE</h3>
+        <p>Le consom'acteur joue un rôle clé dans la RSE.</p>
+        <div class="definition purple">
+          En exigeant plus de <strong>transparence, responsabilité et éthique</strong>, il pousse La Compagnie à améliorer ses pratiques durables. Les consom'acteurs Millennials de LC choisissent la marque <em>aussi</em> pour ses A321neo -30% CO₂ et sa politique zéro gaspillage.
+        </div>
+        <div class="definition" style="margin-top:8px">
+          Les entreprises qui intègrent des pratiques durables gagnent la confiance des consom'acteurs et améliorent leur réputation.
+        </div>
+      </div>
+    </div>
+
+    <div class="rse-callout">
+      <h4>🌿 Pourquoi le consom'acteur est stratégique pour La Compagnie (+points RSE garantis)</h4>
+      <ul>
+        <li>La cible Millennial de La Compagnie est précisément un consom'acteur : soucieux de son empreinte carbone, informé, actif sur les réseaux</li>
+        <li>En lui montrant le calculateur CO₂ sur le site, La Compagnie s'adresse directement à lui et crée un lien de confiance</li>
+        <li>Le consom'acteur satisfait devient ambassadeur de la marque sur les réseaux (UGC, recommandations) = base de l'influence marketing</li>
+      </ul>
+    </div>
+
+    <!-- FAQ : Q3.3 -->
+    <div class="section-header" style="margin-top:48px">
+      <div class="section-number">Question 3.3 · 4 pts</div>
+      <h3 class="section-title" style="font-size:26px">Mise en place d'une FAQ efficace</h3>
+    </div>
+
+    <div class="card purple-top" style="margin-bottom:24px">
+      <div class="card-icon">❓</div>
+      <h3>Qu'est-ce qu'une FAQ ?</h3>
+      <p>Foire Aux Questions — outil de support client proactif.</p>
+      <div class="definition purple">
+        La FAQ est un élément incontournable pour fournir des <strong>réponses rapides et précises</strong> aux questions fréquemment posées par les clients. Elle permet de réduire les temps d'attente au support client et d'améliorer l'efficacité globale du service.
+      </div>
+    </div>
+
+    <ul class="step-list">
+      <li>
+        <span class="step-num purple">1</span>
+        <div class="step-content">
+          <strong>Identifier les questions les plus fréquentes</strong>
+          <span>Analyser les tickets support, les commentaires RS, les emails clients et les appels téléphoniques. Pour La Compagnie : questions sur les bagages, la politique de retard, le menu à bord, l'annulation, la politique RSE.</span>
+        </div>
+      </li>
+      <li>
+        <span class="step-num purple">2</span>
+        <div class="step-content">
+          <strong>Rédiger des réponses claires, vérifiées et standardisées</strong>
+          <span>Langage simple, ton de marque (premium mais accessible). Réponses courtes avec possibilité d'approfondir. Les infos doivent être fiables et à jour pour ne pas générer de confusion.</span>
+        </div>
+      </li>
+      <li>
+        <span class="step-num purple">3</span>
+        <div class="step-content">
+          <strong>Organiser et rendre la FAQ facilement accessible</strong>
+          <span>Sur le site web, accessible en 2 clics. Moteur de recherche intégré. Catégories logiques (réservation, vol, bagages, expérience à bord, RSE). Sur mobile optimisé.</span>
+        </div>
+      </li>
+      <li>
+        <span class="step-num purple">4</span>
+        <div class="step-content">
+          <strong>Mettre à jour régulièrement</strong>
+          <span>À chaque changement de politique, nouvelle ligne (NY-Lyon), nouveau service. Une FAQ obsolète génère plus de frustration qu'elle n'en résout.</span>
+        </div>
+      </li>
+    </ul>
+
+    <div class="info-box purple">
+      <h4>✅ Bénéfices de la FAQ pour La Compagnie</h4>
+      <ul>
+        <li>Réduction du volume d'appels et d'emails au service client → économies opérationnelles</li>
+        <li>Satisfaction client accrue : le client obtient sa réponse instantanément, 24h/24</li>
+        <li>Image professionnelle et transparent → cohérent avec le positionnement premium</li>
+        <li>SEO : une bonne FAQ améliore le référencement sur les requêtes clients</li>
+      </ul>
+    </div>
+
+    <!-- SATISFACTION & FIDÉLISATION : Q3.4 -->
+    <div class="section-header" style="margin-top:48px">
+      <div class="section-number">Question 3.4 · 6 pts ⭐ La plus importante !</div>
+      <h3 class="section-title" style="font-size:26px">Améliorer la satisfaction et la fidélisation des Millennials</h3>
+    </div>
+
+    <div class="two-col" style="margin-bottom:24px">
+      <div class="info-box purple">
+        <h4>📖 Satisfaction client (Richard Oliver, 1980)</h4>
+        <p>La satisfaction = comparaison entre la <strong>qualité/performance attendue</strong> (avant le vol) et la <strong>qualité/performance perçue</strong> (après le vol).<br><br>
+        • Perçue &lt; Attendue → Insatisfaction<br>
+        • Perçue = Attendue → Satisfaction normale<br>
+        • Perçue &gt; Attendue → <strong>Forte satisfaction</strong> → fidélisation</p>
+      </div>
+      <div class="info-box teal">
+        <h4>💡 Pourquoi la fidélisation coûte moins cher ?</h4>
+        <p>Fidéliser un client coûte <strong>3 à 5 fois moins cher</strong> que d'en acquérir un nouveau. Les clients fidèles :<br>
+        • Réachètent plus facilement<br>
+        • Recommandent la marque à leur entourage<br>
+        • Deviennent des ambassadeurs (base de l'influence marketing)</p>
+      </div>
+    </div>
+
+    <h4 style="font-family:'Syne',sans-serif; font-weight:800; margin-bottom:16px; font-size:17px">Actions concrètes pour les Millennials de La Compagnie</h4>
+
+    <div class="card-grid">
+      <div class="card purple-top">
+        <div class="card-icon">🔍</div>
+        <h3>Améliorer la connaissance client</h3>
+        <ul style="font-size:14px; color:var(--gray-600); padding-left:16px; margin-top:8px">
+          <li>Centraliser toutes les données dans le CRM</li>
+          <li>Écoute active sur les réseaux sociaux</li>
+          <li>Enquêtes de satisfaction post-vol (NPS)</li>
+        </ul>
+      </div>
+      <div class="card purple-top">
+        <div class="card-icon">🎯</div>
+        <h3>Personnaliser l'expérience</h3>
+        <ul style="font-size:14px; color:var(--gray-600); padding-left:16px; margin-top:8px">
+          <li>Segmenter la clientèle Millennial</li>
+          <li>Emails pré-vol personnalisés (prénom, historique)</li>
+          <li>Offres ciblées selon le comportement d'achat</li>
+        </ul>
+      </div>
+      <div class="card purple-top">
+        <div class="card-icon">🔄</div>
+        <h3>Optimiser la relation client</h3>
+        <ul style="font-size:14px; color:var(--gray-600); padding-left:16px; margin-top:8px">
+          <li>FAQ efficace (auto-service 24/24)</li>
+          <li>Réponse rapide sur les RS (< 2h)</li>
+          <li>Former les équipes à la culture client</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- LES 3R -->
+    <div class="highlight" style="margin-top:8px">
+      <h4>🏆 Les 3R de Paulo Claussen — Piliers de la fidélité (à connaître par cœur !)</h4>
+      <ul>
+        <li><strong>Reconnaissance :</strong> identifier et personnaliser — appeler le client par son prénom, tutoiement, mémoriser ses préférences</li>
+        <li><strong>Récompense :</strong> marques de considération — invitations VIP, cadeaux, miles/points, upgrades, accès lounge prioritaire</li>
+        <li><strong>Romance :</strong> valeur commune, histoire, attachement — créer une connexion émotionnelle avec La Compagnie, sentiment d'appartenance à une communauté exclusive</li>
+      </ul>
+    </div>
+
+    <!-- PALAIS 3R -->
+    <div class="palais-section" style="margin-top:20px">
+      <h3>🏠 Palais Mental — Les 3R de la fidélisation</h3>
+      <p class="intro">Chambre, toilettes, escaliers (les 3 premières étapes)</p>
+      <div class="palais-stops">
+        <div class="palais-stop"><span class="emoji">🛏️</span><div><span class="place">Chambre — je me réveille, on m'appelle par mon prénom</span><span class="concept">RECONNAISSANCE — identification + personnalisation</span></div></div>
+        <div class="palais-stop"><span class="emoji">🚽</span><div><span class="place">Toilettes — je trouve un cadeau surprise</span><span class="concept">RÉCOMPENSE — invitations, cadeaux, avantages, fidélité</span></div></div>
+        <div class="palais-stop"><span class="emoji">🪜</span><div><span class="place">Escaliers — je monte vers quelque chose de spécial</span><span class="concept">ROMANCE — valeur commune, attachement, proximité affinité</span></div></div>
+      </div>
+    </div>
+
+    <div class="rse-callout" style="margin-top:24px">
+      <h4>🌿 Fidélisation + RSE = combo gagnant pour les Millennials</h4>
+      <p>Pour les Millennials de La Compagnie, les actions RSE <em>font partie</em> de l'expérience client. Une action de fidélisation efficace pourrait être : "Pour chaque vol, nous plantons un arbre en votre nom." Cela combine récompense symbolique + engagement environnemental → fort impact émotionnel sur la cible consom'acteur.</p>
+    </div>
+
+    <div class="info-box green" style="margin-top:20px">
+      <h4>💡 Ce que le correcteur veut voir sur Q3.4 (6 pts)</h4>
+      <ul>
+        <li>Définition de la satisfaction (modèle Oliver 1980) = signal de maîtrise théorique</li>
+        <li>Les 3R nommés et expliqués avec un exemple LC = quasi-certitude de points</li>
+        <li>Actions concrètes ancrées dans le profil Millennial (digital, RSE, expérientiel)</li>
+        <li>Mentionner que fidéliser coûte 3-5x moins cher → logique business</li>
+      </ul>
+    </div>
+
+    <!-- ACCORDION RÉPONSES TYPE DOSSIER 3 -->
+    <div style="margin-top:40px">
+      <div class="section-header">
+        <div class="section-number">📋 Fiches réponses complètes — Dossier 3</div>
+      </div>
+
+      <div class="accordion">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <span>3.1 — Les 8 principes de la GRC chez La Compagnie</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="points-badge purple">4 pts</span>
+            <span class="acc-icon">+</span>
+          </div>
+        </button>
+        <div class="accordion-body">
+          <p>La GRC regroupe l'ensemble des dispositifs ou opérations de marketing et de support ayant pour but d'optimiser la qualité de la relation client, de fidéliser et de maximiser le chiffre d'affaires par client. Elle vise une <strong>vision 360° du client</strong> en centralisant toutes ses données et interactions.</p>
+          <h5>Les 8 principes (à détailler brièvement chacun) :</h5>
+          <ol style="padding-left:18px; font-size:14px; color:var(--gray-600)">
+            <li style="margin-bottom:6px"><strong>Connaissance client :</strong> CRM → base de données centralisée avec historique vols, préférences, besoins</li>
+            <li style="margin-bottom:6px"><strong>Segmentation :</strong> BtoB / BtoC / voyageurs fréquents → actions adaptées à chaque profil</li>
+            <li style="margin-bottom:6px"><strong>Personnalisation :</strong> messages, offres et services adaptés à l'individu</li>
+            <li style="margin-bottom:6px"><strong>Présence multicanale :</strong> site, appli, RS, email, téléphone</li>
+            <li style="margin-bottom:6px"><strong>Réactivité :</strong> temps de réponse < 24h, chatbot pour les urgences</li>
+            <li style="margin-bottom:6px"><strong>Fidélisation :</strong> programme fidélité, 3R, avantages exclusifs</li>
+            <li style="margin-bottom:6px"><strong>Mesure satisfaction :</strong> NPS post-vol, enquêtes, avis clients</li>
+            <li style="margin-bottom:6px"><strong>Amélioration continue :</strong> boucle de rétroaction des retours vers les équipes</li>
+          </ol>
+          <div class="correcteur"><strong>Ce que le correcteur veut voir :</strong> 0,5 pt par principe = bien identifier les 8 + les nommer clairement. Ancrage La Compagnie = bonus. Mentionner CRM = outil informatique différent de GRC = management.</div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <span>3.2 — Le consom'acteur et son rôle stratégique</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="points-badge purple">4 pts</span>
+            <span class="acc-icon">+</span>
+          </div>
+        </button>
+        <div class="accordion-body">
+          <h5>Définition</h5>
+          <p>Le terme "consom'acteur" est une fusion des mots "consommateur" et "acteur". Il désigne un individu qui va au-delà du simple achat de biens et de services pour devenir un consommateur conscient de ses choix. Le consom'acteur n'achète pas passivement — il fait des choix éclairés en prenant en compte des critères éthiques, environnementaux et sociaux.</p>
+          <h5>Rôle stratégique pour La Compagnie</h5>
+          <p>La cible Millennial de La Compagnie correspond précisément au profil consom'acteur : connectée, soucieuse de son empreinte carbone, exigeante en matière d'authenticité et de transparence des marques. En intégrant des pratiques RSE concrètes (A321neo -30% CO₂, vins bio, calculateur carbone), La Compagnie répond aux attentes de ce consommateur engagé et renforce sa fidélité.</p>
+          <h5>Lien avec la RSE</h5>
+          <p>Le consom'acteur joue un rôle de "contrôleur citoyen" des marques. En exigeant transparence et responsabilité, il pousse les entreprises à améliorer leurs pratiques. Les entreprises qui intègrent des pratiques durables gagnent la confiance des consom'acteurs et améliorent leur e-réputation.</p>
+          <div class="correcteur"><strong>Ce que le correcteur veut voir :</strong> Définition + lien RSE + application à La Compagnie. La distinction avec "contenu participatif" n'est pas demandée ici mais montre la maîtrise si mentionnée.</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================= QCM ============================= -->
+<div id="qcm-section" class="section-block">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">🎯 Entraînement</div>
+      <h2 class="section-title">QCM — 15 questions Bloc 4</h2>
+      <p class="section-subtitle">Teste tes connaissances avant l'examen. Chaque question a une correction expliquée.</p>
+    </div>
+
+    <div class="qcm-wrapper">
+      <div class="qcm-progress"><div class="qcm-progress-bar" id="progressBar" style="width:0%"></div></div>
+
+      <!-- QUESTIONS -->
+      <div id="q1" class="qcm-question active">
+        <div class="q-number">Question 1 / 15</div>
+        <div class="q-text">La Compagnie souhaite cibler des voyageurs d'affaires (cadres, directeurs) pour promouvoir sa ligne NY-Lyon. Quelle plateforme Social Ads est la plus pertinente ?</div>
+        <div class="q-choices">
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">A</span> TikTok Ads — fort engagement auprès des 18-25 ans</button>
+          <button class="q-choice" onclick="answer(this, true)"><span class="choice-letter">B</span> LinkedIn Ads — ciblage précis par poste, secteur, entreprise</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">C</span> Pinterest Ads — idéal pour les contenus visuels inspirationnels</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">D</span> Snapchat Ads — audience jeune très engagée</button>
+        </div>
+        <div class="q-explanation" id="exp1"><strong>✅ Bonne réponse : B — LinkedIn Ads</strong><br>LinkedIn permet de cibler précisément par poste, secteur, niveau hiérarchique et entreprise. C'est la plateforme de référence pour le BtoB et les voyageurs d'affaires qui constituent la cible principale de La Compagnie.</div>
+      </div>
+
+      <div id="q2" class="qcm-question">
+        <div class="q-number">Question 2 / 15</div>
+        <div class="q-text">Quelle est la différence entre un bad buzz et une critique isolée ?</div>
+        <div class="q-choices">
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">A</span> Il n'y a aucune différence, ce sont des synonymes</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">B</span> La critique est grave, le bad buzz est mineur</button>
+          <button class="q-choice" onclick="answer(this, true)"><span class="choice-letter">C</span> La critique est ponctuelle et limitée ; le bad buzz est viral, émotionnel, amplifié et durable</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">D</span> Le bad buzz concerne uniquement la presse, pas les réseaux sociaux</button>
+        </div>
+        <div class="q-explanation" id="exp2"><strong>✅ Bonne réponse : C</strong><br>Selon le cours, la critique est ponctuelle et limitée. Le bad buzz est viral, émotionnel, amplifié et durable. Un bad buzz ne résulte pas forcément d'une faute grave mais souvent d'une mauvaise gestion de la perception.</div>
+      </div>
+
+      <div id="q3" class="qcm-question">
+        <div class="q-number">Question 3 / 15</div>
+        <div class="q-text">Les 3R de Paulo Claussen définissent les piliers de la fidélité client. Lesquels sont-ils ?</div>
+        <div class="q-choices">
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">A</span> Réponse, Relation, Résultat</button>
+          <button class="q-choice" onclick="answer(this, true)"><span class="choice-letter">B</span> Reconnaissance, Récompense, Romance</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">C</span> Réactivité, Réseau, Recommandation</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">D</span> Réputation, Rachat, Rétention</button>
+        </div>
+        <div class="q-explanation" id="exp3"><strong>✅ Bonne réponse : B — Reconnaissance, Récompense, Romance</strong><br>Les 3R de Paulo Claussen (responsable marketing américain) : Reconnaissance = identification et personnalisation ; Récompense = marques de considération, cadeaux, avantages ; Romance = valeur commune, histoire, attachement émotionnel à la marque.</div>
+      </div>
+
+      <div id="q4" class="qcm-question">
+        <div class="q-number">Question 4 / 15</div>
+        <div class="q-text">Un client La Compagnie choisit la compagnie parce qu'il sait que les A321neo consomment 30% de carburant de moins. Quel concept ce comportement illustre-t-il ?</div>
+        <div class="q-choices">
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">A</span> Le consommateur passif</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">B</span> Le contenu participatif</button>
+          <button class="q-choice" onclick="answer(this, true)"><span class="choice-letter">C</span> Le consom'acteur</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">D</span> Le Community Manager</button>
+        </div>
+        <div class="q-explanation" id="exp4"><strong>✅ Bonne réponse : C — Le consom'acteur</strong><br>Le consom'acteur est un consommateur conscient qui prend en compte des critères éthiques, environnementaux et sociaux dans ses achats. Choisir La Compagnie pour son bilan carbone réduit = comportement typique du consom'acteur.</div>
+      </div>
+
+      <div id="q5" class="qcm-question">
+        <div class="q-number">Question 5 / 15</div>
+        <div class="q-text">Quelle est la première règle à respecter lors d'un bad buzz sur les réseaux sociaux ?</div>
+        <div class="q-choices">
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">A</span> Supprimer les commentaires négatifs immédiatement</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">B</span> Attendre que la crise se calme d'elle-même</button>
+          <button class="q-choice" onclick="answer(this, true)"><span class="choice-letter">C</span> Réagir rapidement avec un message officiel sous 2h maximum</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">D</span> Contacter uniquement les clients par email privé</button>
+        </div>
+        <div class="q-explanation" id="exp5"><strong>✅ Bonne réponse : C</strong><br>Lors d'une crise, ne jamais laisser le silence s'installer. Publier un message officiel sous 2h reconnaissant les faits et annonçant les actions en cours. Supprimer les commentaires aggrave la crise ("la marque censure !").</div>
+      </div>
+
+      <div id="q6" class="qcm-question">
+        <div class="q-number">Question 6 / 15</div>
+        <div class="q-text">Combien coûte la fidélisation par rapport à l'acquisition d'un nouveau client ?</div>
+        <div class="q-choices">
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">A</span> La fidélisation coûte autant que l'acquisition</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">B</span> La fidélisation coûte 10 fois plus cher</button>
+          <button class="q-choice" onclick="answer(this, true)"><span class="choice-letter">C</span> Fidéliser coûte 3 à 5 fois moins cher qu'acquérir un nouveau client</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">D</span> La fidélisation est gratuite</button>
+        </div>
+        <div class="q-explanation" id="exp6"><strong>✅ Bonne réponse : C</strong><br>Chiffre issu du corrigé examinateur : fidéliser un client coûte 3 à 5 fois moins cher que d'en acquérir un nouveau. C'est l'argument économique principal pour justifier une stratégie de fidélisation.</div>
+      </div>
+
+      <div id="q7" class="qcm-question">
+        <div class="q-number">Question 7 / 15</div>
+        <div class="q-text">Quel format Social Ads est le plus adapté pour montrer visuellement l'expérience à bord de La Compagnie sur Instagram ?</div>
+        <div class="q-choices">
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">A</span> Sponsored Content LinkedIn (post dans le fil professionnel)</button>
+          <button class="q-choice" onclick="answer(this, true)"><span class="choice-letter">B</span> Stories vidéo plein écran sur Instagram</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">C</span> InMail sponsorisé LinkedIn</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">D</span> Google Display Ads</button>
+        </div>
+        <div class="q-explanation" id="exp7"><strong>✅ Bonne réponse : B — Stories vidéo Instagram</strong><br>Les Stories vidéo plein écran créent une expérience immersive idéale pour montrer le confort des sièges-lits 180°, la cuisine gastronomique et l'ambiance à bord. Format très engageant auprès des Millennials.</div>
+      </div>
+
+      <div id="q8" class="qcm-question">
+        <div class="q-number">Question 8 / 15</div>
+        <div class="q-text">Selon le modèle de Richard Oliver (1980), quand un client est fortement satisfait ?</div>
+        <div class="q-choices">
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">A</span> Quand la qualité perçue est inférieure à la qualité attendue</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">B</span> Quand la qualité perçue est égale à la qualité attendue</button>
+          <button class="q-choice" onclick="answer(this, true)"><span class="choice-letter">C</span> Quand la qualité perçue est supérieure à la qualité attendue</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">D</span> Quand la qualité attendue est nulle</button>
+        </div>
+        <div class="q-explanation" id="exp8"><strong>✅ Bonne réponse : C</strong><br>Modèle du "paradigme cognitif" de Richard Oliver (1980) : Satisfaction = comparaison Attendu vs Perçu. Si perçu &gt; attendu → forte satisfaction → fidélisation. Si perçu = attendu → normalité. Si perçu &lt; attendu → insatisfaction.</div>
+      </div>
+
+      <div id="q9" class="qcm-question">
+        <div class="q-number">Question 9 / 15</div>
+        <div class="q-text">Quelle est la définition de l'e-réputation selon la CNIL ?</div>
+        <div class="q-choices">
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">A</span> La note obtenue sur Google My Business</button>
+          <button class="q-choice" onclick="answer(this, true)"><span class="choice-letter">B</span> L'image en ligne d'une entreprise ou d'une personne</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">C</span> Le nombre d'abonnés sur les réseaux sociaux</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">D</span> Le référencement naturel d'une marque sur Google</button>
+        </div>
+        <div class="q-explanation" id="exp9"><strong>✅ Bonne réponse : B</strong><br>La CNIL (Commission nationale de l'informatique et des libertés) définit l'e-réputation comme "l'image en ligne d'une entreprise ou d'une personne". C'est la définition à citer en examen.</div>
+      </div>
+
+      <div id="q10" class="qcm-question">
+        <div class="q-number">Question 10 / 15</div>
+        <div class="q-text">Dans les 10 étapes de la stratégie Social Media, quelle est la première étape ?</div>
+        <div class="q-choices">
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">A</span> Créer un calendrier éditorial</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">B</span> Analyser la concurrence</button>
+          <button class="q-choice" onclick="answer(this, true)"><span class="choice-letter">C</span> Définir le cadre de la stratégie (contexte, objectifs, ressources, budget)</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">D</span> Choisir les réseaux sociaux pertinents</button>
+        </div>
+        <div class="q-explanation" id="exp10"><strong>✅ Bonne réponse : C</strong><br>Étape 1 des 10 étapes : Définir le cadre — contexte et enjeux, objectifs SMART, ressources (équipe), budget. Sans ce cadrage, toutes les autres étapes manquent de direction.</div>
+      </div>
+
+      <div id="q11" class="qcm-question">
+        <div class="q-number">Question 11 / 15</div>
+        <div class="q-text">Quelle erreur est FATALE lors d'une gestion de crise sur les réseaux sociaux ?</div>
+        <div class="q-choices">
+          <button class="q-choice" onclick="answer(this, true)"><span class="choice-letter">A</span> Supprimer les commentaires négatifs des internautes</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">B</span> Répondre publiquement aux critiques avec empathie</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">C</span> Reconnaître les faits et annoncer des actions correctives</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">D</span> Proposer des compensations aux passagers touchés</button>
+        </div>
+        <div class="q-explanation" id="exp11"><strong>✅ Bonne réponse : A</strong><br>Supprimer les commentaires négatifs est une erreur fatale car cela déclenche encore plus de colère ("la marque censure !") et amplifie exponentiellement le bad buzz. Les 3 erreurs fatales : supprimer commentaires, répondre agressivement, garder le silence.</div>
+      </div>
+
+      <div id="q12" class="qcm-question">
+        <div class="q-number">Question 12 / 15</div>
+        <div class="q-text">Qu'est-ce que le contenu participatif ?</div>
+        <div class="q-choices">
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">A</span> Un consommateur qui fait des choix éthiques dans ses achats</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">B</span> La publication régulière de contenus sur les réseaux sociaux</button>
+          <button class="q-choice" onclick="answer(this, true)"><span class="choice-letter">C</span> Une stratégie qui invite les utilisateurs à créer du contenu ou participer à des initiatives digitales de la marque</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">D</span> Un type de publicité payante sur les réseaux sociaux</button>
+        </div>
+        <div class="q-explanation" id="exp12"><strong>✅ Bonne réponse : C</strong><br>Le contenu participatif invite les utilisateurs à devenir acteurs de la communication de la marque. Ex : concours photo, hashtag challenge, sondages, UGC. À ne pas confondre avec le consom'acteur qui est une posture d'acheteur engagé.</div>
+      </div>
+
+      <div id="q13" class="qcm-question">
+        <div class="q-number">Question 13 / 15</div>
+        <div class="q-text">Quel outil gratuit permet une veille simple sur les mentions de La Compagnie sur le web ?</div>
+        <div class="q-choices">
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">A</span> Hootsuite (outil payant de gestion des RS)</button>
+          <button class="q-choice" onclick="answer(this, true)"><span class="choice-letter">B</span> Google Alerts (alertes email sur les mentions)</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">C</span> Sprout Social (outil payant d'analyse)</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">D</span> Mention.com (outil payant de monitoring)</button>
+        </div>
+        <div class="q-explanation" id="exp13"><strong>✅ Bonne réponse : B — Google Alerts</strong><br>Google Alerts est l'outil gratuit par excellence pour la veille e-réputation. Il envoie une alerte email dès qu'un nouveau contenu mentionnant "La Compagnie" apparaît sur le web.</div>
+      </div>
+
+      <div id="q14" class="qcm-question">
+        <div class="q-number">Question 14 / 15</div>
+        <div class="q-text">La Compagnie communique sur ses A321neo consommant 30% de carburant de moins. À quel engagement correspond cette action ?</div>
+        <div class="q-choices">
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">A</span> Une action de greenwashing</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">B</span> Une stratégie de réduction des coûts uniquement</button>
+          <button class="q-choice" onclick="answer(this, true)"><span class="choice-letter">C</span> Un engagement RSE (Responsabilité Sociétale des Entreprises)</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">D</span> Une technique de community management</button>
+        </div>
+        <div class="q-explanation" id="exp14"><strong>✅ Bonne réponse : C — Engagement RSE</strong><br>La RSE est une approche par laquelle les entreprises intègrent des considérations sociales, environnementales et éthiques dans leurs activités. Les A321neo, la vaisselle réutilisable et les produits bio sont des engagements RSE concrets de La Compagnie.</div>
+      </div>
+
+      <div id="q15" class="qcm-question">
+        <div class="q-number">Question 15 / 15</div>
+        <div class="q-text">Quelle est la différence entre GRC et CRM ?</div>
+        <div class="q-choices">
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">A</span> GRC et CRM sont exactement la même chose</button>
+          <button class="q-choice" onclick="answer(this, true)"><span class="choice-letter">B</span> La GRC est l'approche managériale/stratégique ; le CRM est l'outil informatique qui la met en œuvre</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">C</span> Le CRM est réservé aux grandes entreprises, la GRC aux PME</button>
+          <button class="q-choice" onclick="answer(this, false)"><span class="choice-letter">D</span> La GRC concerne les clients B2B, le CRM les clients B2C</button>
+        </div>
+        <div class="q-explanation" id="exp15"><strong>✅ Bonne réponse : B</strong><br>GRC = Gestion de la Relation Client = approche stratégique et managériale. CRM = Customer Relationship Management = le logiciel informatique qui centralise les données clients. On utilise le CRM pour mettre en œuvre la GRC.</div>
+      </div>
+
+      <!-- Score screen -->
+      <div class="qcm-score" id="qcmScore">
+        <div class="score-circle" id="scoreCircle">
+          <span class="score-num" id="scoreNum">0</span>
+          <span class="score-total">/ 15</span>
+        </div>
+        <div class="score-msg" id="scoreMsg"></div>
+        <div class="score-sub" id="scoreSub"></div>
+        <button class="btn btn-primary" onclick="restartQcm()">🔄 Recommencer</button>
+      </div>
+
+      <div class="qcm-controls" id="qcmControls">
+        <span style="color:rgba(255,255,255,.5);font-size:13px" id="qcmCounter">Question 1 sur 15</span>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Suivant →</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <strong>MSP Bloc 4 MCMD — Yousra</strong> · ESTM Pigier Besançon · Juin 2025<br>
+  Dossier 1 : Social Media · Dossier 2 : E-réputation · Dossier 3 : Relation Client · 60 pts au total<br>
+  <span style="margin-top:8px;display:block">💪 Tu as tout ce qu'il faut. Bonne chance demain !</span>
+</footer>
+
+<script>
+// ===== ACCORDION =====
+function toggleAcc(btn) {
+  btn.classList.toggle('open');
+  const body = btn.nextElementSibling;
+  body.classList.toggle('open');
+}
+
+// ===== QCM =====
+let currentQ = 1;
+const totalQ = 15;
+let score = 0;
+let answered = false;
+
+function answer(btn, isCorrect) {
+  if (answered) return;
+  answered = true;
+
+  const choices = btn.closest('.q-choices').querySelectorAll('.q-choice');
+  choices.forEach(c => c.style.pointerEvents = 'none');
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    choices.forEach(c => {
+      const onclick = c.getAttribute('onclick');
+      if (onclick && onclick.includes('true')) c.classList.add('revealed-correct');
+    });
+  }
+
+  document.getElementById('exp' + currentQ).classList.add('show');
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function nextQuestion() {
+  if (currentQ >= totalQ) {
+    showScore();
+    return;
+  }
+
+  document.getElementById('q' + currentQ).classList.remove('active');
+  currentQ++;
+  document.getElementById('q' + currentQ).classList.add('active');
+  answered = false;
+  document.getElementById('nextBtn').disabled = true;
+  document.getElementById('nextBtn').textContent = currentQ === totalQ ? 'Voir mon score 🎯' : 'Suivant →';
+  document.getElementById('qcmCounter').textContent = `Question ${currentQ} sur ${totalQ}`;
+  const pct = ((currentQ - 1) / totalQ * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+function showScore() {
+  document.getElementById('q' + currentQ).classList.remove('active');
+  document.getElementById('qcmControls').style.display = 'none';
+  document.getElementById('progressBar').style.width = '100%';
+
+  const scoreEl = document.getElementById('qcmScore');
+  scoreEl.classList.add('show');
+  document.getElementById('scoreNum').textContent = score;
+
+  let msg, sub, bg;
+  if (score >= 13) { msg = "🏆 Excellent ! Tu es prête."; sub = "Superbe maîtrise du Bloc 4. Demain, tu vas tout déchirer !"; bg = '#2E7D52'; }
+  else if (score >= 10) { msg = "👍 Très bien !"; sub = "Quelques points à revoir mais la base est solide. Relis les fiches en rouge."; bg = 'var(--teal)'; }
+  else if (score >= 7) { msg = "💪 Pas mal, continue !"; sub = "Renforce les concepts que tu as ratés. Relis les accordéons."; bg = '#E8824A'; }
+  else { msg = "📚 Encore un effort !"; sub = "Relis les 3 dossiers et recommence le QCM. Tu vas y arriver !"; bg = '#6C63FF'; }
+
+  document.getElementById('scoreMsg').textContent = msg;
+  document.getElementById('scoreSub').textContent = sub;
+  document.getElementById('scoreCircle').style.background = bg;
+}
+
+function restartQcm() {
+  currentQ = 1;
+  score = 0;
+  answered = false;
+
+  for (let i = 1; i <= totalQ; i++) {
+    const q = document.getElementById('q' + i);
+    q.classList.remove('active');
+    q.querySelectorAll('.q-choice').forEach(c => {
+      c.classList.remove('correct','wrong','revealed-correct');
+      c.style.pointerEvents = '';
+    });
+    const exp = document.getElementById('exp' + i);
+    if (exp) exp.classList.remove('show');
+  }
+
+  document.getElementById('q1').classList.add('active');
+  document.getElementById('qcmScore').classList.remove('show');
+  document.getElementById('qcmControls').style.display = 'flex';
+  document.getElementById('nextBtn').disabled = true;
+  document.getElementById('nextBtn').textContent = 'Suivant →';
+  document.getElementById('qcmCounter').textContent = 'Question 1 sur 15';
+  document.getElementById('progressBar').style.width = '0%';
+}
+
+// ===== ACTIVE TAB on scroll =====
+const tabs = document.querySelectorAll('.dossier-tab');
+const sections = ['dossier1','dossier2','dossier3','qcm-section'];
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 200) current = id;
+  });
+  tabs.forEach(tab => {
+    tab.classList.remove('active');
+    if (tab.getAttribute('href') === '#' + current) tab.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
